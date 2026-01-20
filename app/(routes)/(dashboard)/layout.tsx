@@ -1,6 +1,8 @@
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { RiLoader5Fill } from "@remixicon/react";
 import { Suspense } from "react";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 
 import {
   SidebarInset,
@@ -8,12 +10,21 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/sidebar";
+import { auth } from "@/lib/auth";
 
-export default function DashbaordLayout({
+export default async function DashbaordLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (!session) {
+    return redirect("/auth/sign-in");
+  }
+
   return (
     <Suspense
       fallback={
