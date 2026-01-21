@@ -65,6 +65,7 @@ export const SignUpForm = () => {
         },
         onError: (ctx) => {
           toast.error(ctx.error.message);
+          setIsLoading(false);
         },
       },
     );

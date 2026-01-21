@@ -62,6 +62,7 @@ export const SignInForm = () => {
         },
         onError: (ctx) => {
           toast.error(ctx.error.message);
+          setIsLoading(false);
         },
       },
     );
@@ -71,8 +72,8 @@ export const SignInForm = () => {
     <div className="flex flex-col gap-6">
       <Card className="!bg-transparent border-0">
         <CardHeader className="text-center">
-          <CardTitle className="text-xl">Create an Acount</CardTitle>
-          <CardDescription>Create a Wave.ai account</CardDescription>
+          <CardTitle className="text-xl">Welcome back</CardTitle>
+          <CardDescription>Login with your Wave.ai account</CardDescription>
         </CardHeader>
 
         <CardContent>
@@ -128,16 +129,16 @@ export const SignInForm = () => {
               className="w-full text-background mt-4"
             >
               {isLoading && <RiLoader2Line className="w-4 h-4 animate-spin" />}
-              Sign Up
+              Sign In
             </Button>
 
             <div className="text-center text-sm mt-4">
-              Already have an account?
+              Dont have an account?
               <Link
                 className="underline underline-offset-4"
-                href="/auth/sign-in"
+                href="/auth/sign-up"
               >
-                Sign In
+                Sign Up
               </Link>
             </div>
           </form>
