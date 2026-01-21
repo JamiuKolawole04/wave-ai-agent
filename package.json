@@ -8,8 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "db:migrate": "yarn dlx prisma migrate dev --name init",
-    "db:studio": "yarn dlx prisma studio",
-    "postinstall": "prisma generate --no-engine"
+    "db:studio": "yarn dlx prisma studio"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
