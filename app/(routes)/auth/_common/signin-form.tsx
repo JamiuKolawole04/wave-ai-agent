@@ -7,6 +7,7 @@ import * as z from "zod";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { RiLoader2Line } from "@remixicon/react";
+import Link from "next/link";
 
 import { authClient } from "@/lib/auth-client";
 import {
@@ -24,7 +25,7 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import { useAuthToken } from "@/hooks/use-auth-token";
 
 const signinSchema = z.object({
   email: z.email("Invalid email").min(1, "Email is required."),
@@ -35,6 +36,7 @@ type SignInFormValues = z.infer<typeof signinSchema>;
 
 export const SignInForm = () => {
   const router = useRouter();
+  const { setBearerToken } = useAuthToken();
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const form = useForm<SignInFormValues>({
@@ -56,13 +58,18 @@ export const SignInForm = () => {
         onRequest: () => {
           setIsLoading(true);
         },
-        onSuccess: () => {
+        onSuccess: (ctx) => {
+          const authToken = ctx.response.headers.get("set-auth-token");
+          if (authToken) {
+            setBearerToken(authToken);
+          }
+
           router.replace("/home");
           setIsLoading(false);
         },
         onError: (ctx) => {
-          toast.error(ctx.error.message);
           setIsLoading(false);
+          toast.error(ctx.error.message);
         },
       },
     );

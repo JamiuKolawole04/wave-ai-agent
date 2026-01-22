@@ -4,11 +4,7 @@ import { Suspense } from "react";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
-import {
-  SidebarInset,
-  SidebarProvider,
-  SidebarTrigger,
-} from "@/components/ui/sidebar";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/sidebar";
 import { auth } from "@/lib/auth";
 
@@ -37,7 +33,6 @@ export default async function DashbaordLayout({
         <SidebarProvider>
           <AppSidebar />
           <SidebarInset className="relative overflow-x-hidden">
-            <SidebarTrigger />
             <main>{children}</main>
           </SidebarInset>
         </SidebarProvider>
