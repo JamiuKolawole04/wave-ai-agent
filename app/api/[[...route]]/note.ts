@@ -76,4 +76,36 @@ export const noteRoute = new Hono()
         throw new HTTPException(500, { message: "Internal server error" });
       }
     },
+  )
+  .delete(
+    "/delete/:id",
+    zValidator("param", noteIdSchema),
+    getAuthUser,
+    async (c) => {
+      try {
+        const user = c.get("user");
+        const { id } = c.req.valid("param");
+
+        const existingNote = await prisma.note.findFirst({
+          where: { id: id, userId: user.id },
+        });
+
+        if (!existingNote) {
+          throw new HTTPException(404, { message: "Note not found" });
+        }
+
+        await prisma.note.delete({
+          where: { id },
+        });
+        return c.json({
+          success: true,
+          message: "Note deleted successfully",
+        });
+      } catch (error) {
+        if (error instanceof HTTPException) {
+          throw error;
+        }
+        throw new HTTPException(500, { message: "Internal server error" });
+      }
+    },
   );
