@@ -146,4 +146,25 @@ export const noteRoute = new Hono()
       console.log(error);
       throw new HTTPException(500, { message: "Internal server error" });
     }
+  })
+  .get("/:id", zValidator("param", noteIdSchema), getAuthUser, async (c) => {
+    try {
+      const user = c.get("user");
+      const { id } = c.req.valid("param");
+
+      const note = await prisma.note.findFirst({
+        where: { id, userId: user.id },
+      });
+      if (!note) throw new HTTPException(404, { message: "Note not found" });
+
+      return c.json({
+        success: true,
+        data: note,
+      });
+    } catch (error) {
+      if (error instanceof HTTPException) {
+        throw error;
+      }
+      throw new HTTPException(500, { message: "Internal server error" });
+    }
   });
