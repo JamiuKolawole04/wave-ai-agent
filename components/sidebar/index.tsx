@@ -80,7 +80,7 @@ export const AppSidebar = ({
   };
 
   return (
-    <Sidebar variant="inset" {...props} className="z-[99]">
+    <Sidebar variant="inset" {...props} className="z-99">
       <SidebarHeader>
         <div className="w-full flex items-center justify-between">
           <Logo url="/home" />
