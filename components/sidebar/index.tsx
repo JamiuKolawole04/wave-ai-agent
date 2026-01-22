@@ -12,13 +12,8 @@ import { toast } from "sonner";
 
 import {
   Sidebar,
-  SidebarContent,
   SidebarFooter,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarHeader,
-  SidebarMenu,
   SidebarTrigger,
 } from "../ui/sidebar";
 import { Logo } from "../logo";
@@ -26,6 +21,7 @@ import { useAuthToken } from "@/hooks/use-auth-token";
 import { authClient } from "@/lib/auth-client";
 import { NavUser } from "./nav-user";
 import { NavMenu } from "./nav-menu";
+import { NavNotes } from "./nav-notes";
 
 const navMenu = [
   {
@@ -93,14 +89,9 @@ export const AppSidebar = ({
         <hr className="border-border mx-2 -mt-px" />
       </SidebarHeader>
 
-      <SidebarContent className="px-2 pt-2 overflow-x-hidden">
-        <SidebarGroup>
-          <SidebarGroupLabel>Application</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <NavMenu items={navMenu} />
-          </SidebarGroupContent>
-        </SidebarGroup>
-      </SidebarContent>
+      <NavMenu items={navMenu} />
+      <NavNotes />
+
       <SidebarFooter>
         <hr className="border-border mx-2 -mt-px" />
         <NavUser

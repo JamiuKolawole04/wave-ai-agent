@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/sidebar";
 import { auth } from "@/lib/auth";
+import { MainContent } from "./_common/main-content";
 
 export default async function DashbaordLayout({
   children,
@@ -33,7 +34,7 @@ export default async function DashbaordLayout({
         <SidebarProvider>
           <AppSidebar />
           <SidebarInset className="relative overflow-x-hidden">
-            <main>{children}</main>
+            <MainContent>{children}</MainContent>
           </SidebarInset>
         </SidebarProvider>
       </NuqsAdapter>
