@@ -108,4 +108,42 @@ export const noteRoute = new Hono()
         throw new HTTPException(500, { message: "Internal server error" });
       }
     },
-  );
+  )
+  .get("/all", getAuthUser, async (c) => {
+    try {
+      const user = c.get("user");
+      const query = c.req.query();
+
+      const page = query.page ? Number.parseInt(query.page, 10) : 1;
+      const limit = query.limit ? Number.parseInt(query.limit, 10) : 20;
+
+      const skip = (page - 1) * limit;
+
+      const [notes, total] = await Promise.all([
+        prisma.note.findMany({
+          where: { userId: user.id },
+          orderBy: { createdAt: "desc" },
+          skip,
+          take: limit,
+        }),
+        prisma.note.count({ where: { userId: user.id } }),
+      ]);
+
+      const totalPages = Math.ceil(total / limit);
+
+      return c.json({
+        success: true,
+        data: notes,
+        pagination: {
+          total,
+          page,
+          limit,
+          totalPages,
+          skip,
+        },
+      });
+    } catch (error) {
+      console.log(error);
+      throw new HTTPException(500, { message: "Internal server error" });
+    }
+  });
