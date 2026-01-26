@@ -13,8 +13,7 @@ export const LoaderOverlay = ({
   return (
     <div
       className="fixed inset-0 bg-background/20 backdrop-blur-xs z-50
-    flex items-center justify-center
-  "
+    flex items-center justify-center"
     >
       <div className="flex flex-col items-center gap-2">
         <RiLoader5Fill className="w-16 h-16 animate-spin text-primary" />
