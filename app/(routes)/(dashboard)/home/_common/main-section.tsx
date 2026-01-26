@@ -1,7 +1,8 @@
 import { RiEmotionHappyFill } from "@remixicon/react";
+import { Fragment } from "react/jsx-runtime";
 
 import { Header } from "../../_common/header";
-import { Fragment } from "react/jsx-runtime";
+import RecentNotes from "./recent-notes";
 
 export const MainSection = () => {
   return (
@@ -25,8 +26,7 @@ export const MainSection = () => {
             <div className="w-full">
               <span className="text-sm dark:text-white/50">Recent notes</span>
             </div>
-            {/* {Recent Notes} */}
-            {/* <RecentNotes /> */}
+            <RecentNotes />
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
-import React from "react";
+import { MainSection } from "./_common/main-section";
 
 const HomePage = () => {
-  return <div>Home page</div>;
+  return <MainSection />;
 };
 
 export default HomePage;
