@@ -8,6 +8,7 @@ import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/sidebar";
 import { auth } from "@/lib/auth";
 import { MainContent } from "./_common/main-content";
+import { NoteDialog } from "@/components/note-dialog/note-dialog";
 
 export default async function DashbaordLayout({
   children,
@@ -35,6 +36,8 @@ export default async function DashbaordLayout({
           <AppSidebar />
           <SidebarInset className="relative overflow-x-hidden">
             <MainContent>{children}</MainContent>
+
+            <NoteDialog />
           </SidebarInset>
         </SidebarProvider>
       </NuqsAdapter>
