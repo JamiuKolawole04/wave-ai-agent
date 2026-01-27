@@ -34,11 +34,8 @@ const chatIdSchema = z.object({
   id: z.string().min(1),
 });
 
-export const chatRoute = new Hono().post(
-  "/",
-  zValidator("json", chatSchema),
-  getAuthUser,
-  async (c) => {
+export const chatRoute = new Hono()
+  .post("/", zValidator("json", chatSchema), getAuthUser, async (c) => {
     try {
       const user = c.get("user");
       const { id, message, selectedModelId, selectedToolName } =
@@ -146,5 +143,59 @@ export const chatRoute = new Hono().post(
       }
       throw new HTTPException(500, { message: "Internal server error" });
     }
-  },
-);
+  })
+  .get("/", getAuthUser, async (c) => {
+    try {
+      const user = c.get("user");
+      const chats = await prisma.chat.findMany({
+        where: { userId: user.id },
+        orderBy: { createdAt: "desc" },
+      });
+      return c.json({
+        success: true,
+        data: chats,
+      });
+    } catch (error) {
+      console.log(error, "Failed to fetch chats");
+      throw new HTTPException(500, { message: "Internal Server error" });
+    }
+  })
+  .get("/:id", zValidator("param", chatIdSchema), getAuthUser, async (c) => {
+    try {
+      const user = c.get("user");
+      const { id } = c.req.valid("param");
+
+      const chat = await prisma.chat.findFirst({
+        where: { id, userId: user.id },
+        include: {
+          messages: {
+            orderBy: { createdAt: "asc" },
+          },
+        },
+      });
+
+      if (!chat) {
+        return c.json({ success: true, data: {} });
+      }
+
+      const uiMessages: UIMessage[] = chat.messages.map((m) => ({
+        id: m.id,
+        role: m.role as "user" | "assistant" | "system",
+        parts: m.parts as UIMessagePart<any, any>[],
+        metadata: { createdAt: m.createdAt },
+      }));
+
+      const chatWithMsg = {
+        ...chat,
+        messages: uiMessages,
+      };
+
+      return c.json({
+        success: true,
+        data: chatWithMsg,
+      });
+    } catch (error) {
+      console.log(error, "Failed to fetch chat");
+      throw new HTTPException(500, { message: "Internal Server error" });
+    }
+  });
