@@ -2,13 +2,25 @@
 
 import { Hono } from "hono";
 import { z } from "zod";
-import { UIMessagePart, type UIMessage } from "ai";
+import {
+  convertToModelMessages,
+  stepCountIs,
+  streamText,
+  UIMessagePart,
+  type UIMessage,
+} from "ai";
 import { zValidator } from "@hono/zod-validator";
+import { HTTPException } from "hono/http-exception";
 
-import { ChatModel } from "@/lib/ai/models";
+import { ChatModel, DEVELOPMENT_CHAT_MODEL } from "@/lib/ai/models";
 import { getAuthUser } from "@/lib/hono/hono-middleware";
 import prisma from "@/lib/prisma";
 import { generateTitleForUserMessage } from "@/app/actions/action";
+import { isProduction, myProvider } from "@/lib/ai/providers";
+import { getSystemPrompt } from "@/lib/ai/prompt";
+import { generateUUID } from "@/lib/utils";
+import { createNote } from "@/lib/ai/tools/create-note-tool";
+import { searchNote } from "@/lib/ai/tools/search-note";
 
 const chatSchema = z.object({
   id: z.string().min(1),
@@ -30,13 +42,13 @@ export const chatRoute = new Hono().post(
       const { id, message, selectedModelId, selectedToolName } =
         c.req.valid("json");
 
-      const { isAllowed } = await checkGenerationLimit(user.id);
+      // const { isAllowed } = await checkGenerationLimit(user.id);
 
-      if (!isAllowed) {
-        throw new HTTPException(403, {
-          message: "Generation limit reached",
-        });
-      }
+      // if (!isAllowed) {
+      //   throw new HTTPException(403, {
+      //     message: "Generation limit reached",
+      //   });
+      // }
 
       let chat = await prisma.chat.findUnique({
         where: { id },
