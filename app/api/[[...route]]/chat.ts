@@ -21,6 +21,8 @@ import { getSystemPrompt } from "@/lib/ai/prompt";
 import { generateUUID } from "@/lib/utils";
 import { createNote } from "@/lib/ai/tools/create-note-tool";
 import { searchNote } from "@/lib/ai/tools/search-note";
+import { webSearch } from "@/lib/ai/tools/web-search";
+import { extractWebUrl } from "@/lib/ai/tools/extract-url";
 
 const chatSchema = z.object({
   id: z.string().min(1),
