@@ -9,6 +9,7 @@ import Link from "next/link";
 import { generateUUID } from "@/lib/utils";
 import { DEFAULT_MODEL_ID } from "@/lib/ai/models";
 import { ToolNameEnum } from "@/lib/ai/tools/constant";
+import { ChatInput } from "./chat-input";
 
 type Props = {
   chatId: string;
@@ -90,18 +91,17 @@ export const ChatInterface = ({
 
   return (
     <div className="flex flex-col h-screen min-w-0 overflow-x-hidden bg-background">
-      {/* {Chat Messages} */}
-      <ChatMessages
+      {/* <ChatMessages
         chatId={chatId}
         messages={messages}
         status={status}
         error={error}
         isLoading={initialLoading}
-      />
+      /> */}
 
       <div className="sticky bottom-1 inset-y-1 flex gap-2 px-4 pb-1 mt-2 w-full bg-background z-[1]">
         <div className="w-full relative mx-auto md:max-w-3xl">
-          {hasReachedLimit && <GenerationLimitAlert />}
+          {/* {hasReachedLimit && <GenerationLimitAlert />} */}
           <ChatInput
             chatId={chatId}
             input={input}
