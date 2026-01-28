@@ -25,7 +25,7 @@ export const ChatInterface = ({
   initialLoading,
   onlyInput = false,
   inputDisabled,
-}: Readonly<Props>) => {
+}: Readonly<Props>): JSX.Element => {
   const queryClient = useQueryClient();
   const [input, setInput] = useState<string>("");
 
@@ -99,7 +99,7 @@ export const ChatInterface = ({
         isLoading={initialLoading}
       /> */}
 
-      <div className="sticky bottom-1 inset-y-1 flex gap-2 px-4 pb-1 mt-2 w-full bg-background z-[1]">
+      <div className="sticky bottom-1 inset-y-1 flex gap-2 px-4 pb-1 mt-2 w-full bg-background z-1">
         <div className="w-full relative mx-auto md:max-w-3xl">
           {/* {hasReachedLimit && <GenerationLimitAlert />} */}
           <ChatInput
@@ -109,7 +109,7 @@ export const ChatInterface = ({
             className="w-full"
             messages={messages}
             status={status}
-            hasReachedLimit={hasReachedLimit}
+            // hasReachedLimit={hasReachedLimit}
             stop={stop}
             initialModelId={DEFAULT_MODEL_ID}
             sendMessage={sendMessage}
@@ -121,7 +121,9 @@ export const ChatInterface = ({
   );
 };
 
-const GenerationLimitAlert = (): JSX.Element => {
+// note
+// remove export later
+export const GenerationLimitAlert = (): JSX.Element => {
   return (
     <div className="w-full absolute -top-6 mt-[0.3]">
       <div
