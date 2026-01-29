@@ -77,7 +77,7 @@ export const SignInForm = () => {
 
   return (
     <div className="flex flex-col gap-6">
-      <Card className="!bg-transparent border-0">
+      <Card className="bg-transparent! border-0">
         <CardHeader className="text-center">
           <CardTitle className="text-xl">Welcome back</CardTitle>
           <CardDescription>Login with your Wave.ai account</CardDescription>
