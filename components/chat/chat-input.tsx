@@ -2,7 +2,9 @@
 import { Dispatch, JSX, SetStateAction, useCallback, useState } from "react";
 import { UseChatHelpers } from "@ai-sdk/react";
 import { ChatStatus, UIMessage } from "ai";
-import { LucideSettings2 } from "lucide-react";
+import { ArrowUpIcon, LucideSettings2, XIcon } from "lucide-react";
+import { RiSquareFill } from "@remixicon/react";
+import { toast } from "sonner";
 
 import {
   PromptInput,
@@ -14,6 +16,7 @@ import {
   PromptInputSelectItem,
   PromptInputSelectTrigger,
   PromptInputSelectValue,
+  PromptInputSubmit,
   PromptInputTextarea,
   PromptInputTools,
 } from "../ai-elements/prompt-input";
@@ -22,6 +25,7 @@ import { MODEL_OPTIONS } from "@/lib/ai/models";
 import { useLocalChat } from "@/hooks/use-localchat";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { AVAILABLE_TOOLS, AvailableToolType } from "@/lib/ai/tools/constant";
+import { Button } from "../ui/button";
 
 type Props = {
   chatId: string;
@@ -46,7 +50,6 @@ export const ChatInput = ({
   status,
   className,
   setInput,
-  setMessages,
   sendMessage,
   disabled,
   hasReachedLimit,
@@ -70,13 +73,79 @@ export const ChatInput = ({
     setToolsOpen(false);
   };
 
+  const removeTool = () => {
+    setSelectedTool(null);
+  };
+
+  const handleStop = () => {
+    stop();
+    toast.info("Generation stopped!!");
+  };
+
   const handleSelect = (value: string) => {
     setLocalModelId(value);
   };
 
   const onSubmit = useCallback(() => {
-    console.log("submitted");
-  }, []);
+    if (hasReachedLimit) {
+      toast.error(
+        "You’ve reached your message limit. Please upgrade to continue.",
+      );
+      return;
+    }
+    if (disabled) return;
+    if (!input.trim()) {
+      toast.error("Please type in a message");
+      return;
+    }
+
+    if (!chatId) {
+      toast.error("Please reload chatId not found");
+      return;
+    }
+
+    globalThis.history.replaceState({}, "", `/chat/${chatId}`);
+    // setIsChatView(true);
+
+    if (status === "streaming") {
+      toast.error(
+        "Please wait for the current response to finish or stop it first!",
+      );
+      return;
+    }
+
+    sendMessage(
+      {
+        role: "user",
+        parts: [
+          {
+            type: "text",
+            text: input,
+          },
+        ],
+      },
+      {
+        body: {
+          selectedModelId: selectedModelId,
+          selectedToolName: selectedTool?.name || null,
+        },
+      },
+    );
+    setInput("");
+  }, [
+    input,
+    chatId,
+    status,
+    disabled,
+    selectedTool,
+    selectedModelId,
+    hasReachedLimit,
+    setInput,
+    sendMessage,
+    // setIsChatView,
+  ]);
+
+  const isGenerating = status === "streaming" || status === "submitted";
 
   const placeholder = "Ask, search or create note...";
 
@@ -90,6 +159,20 @@ export const ChatInput = ({
     >
       <PromptInputBody>
         <div className="relative">
+          {selectedTool && (
+            <div className="flex items-center gap-1 pt-1.5 pl-2">
+              <div className="inline-flex items-center gap-1 bg-primary/10 text-primary px-2 py-1 rounded-md text-xs font-medium border">
+                <selectedTool.icon size={12} />
+                <span>{selectedTool.name}</span>
+                <button
+                  className="ml-1 hover:bg-primary/20 rounded-sm p-0.5 transition-colors"
+                  onClick={removeTool}
+                >
+                  <XIcon size={10} />
+                </button>
+              </div>
+            </div>
+          )}
           <PromptInputTextarea
             placeholder={placeholder}
             rows={2}
@@ -142,6 +225,18 @@ export const ChatInput = ({
             </PopoverContent>
           </Popover>
         </PromptInputTools>
+
+        {isGenerating ? (
+          <StopButton stop={handleStop} />
+        ) : (
+          <PromptInputSubmit
+            status={status}
+            disabled={!input.trim() || disabled}
+            className="absolute right-2 rounded-full bottom-1.5 text-background!"
+          >
+            <ArrowUpIcon size={25} />
+          </PromptInputSubmit>
+        )}
       </PromptInputFooter>
     </PromptInput>
   );
@@ -172,5 +267,17 @@ const ModelSelector = ({
         ))}
       </PromptInputSelectContent>
     </PromptInputSelect>
+  );
+};
+
+const StopButton = ({ stop }: { stop: () => void }): JSX.Element => {
+  return (
+    <Button
+      size="icon"
+      className="bg-muted! rounded-full dark:bg-black! border cursor-pointer"
+      onClick={stop}
+    >
+      <RiSquareFill size={14} className="text-black dark:text-white" />
+    </Button>
   );
 };
