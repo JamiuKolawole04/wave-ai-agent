@@ -5,6 +5,8 @@ import { ChatStatus, UIMessage } from "ai";
 
 import {
   PromptInput,
+  PromptInputBody,
+  PromptInputFooter,
   PromptInputSelect,
   PromptInputSelectContent,
   PromptInputSelectItem,
@@ -68,23 +70,27 @@ export const ChatInput = ({
       )}
       onSubmit={onSubmit}
     >
-      <div className="relative">
-        <PromptInputTextarea
-          placeholder={placeholder}
-          rows={2}
-          autoFocus
-          value={input}
-          className="min-h-16 pt-2 overflow-hidden text-sm!"
-          onChange={handleInput}
-        />
-      </div>
+      <PromptInputBody>
+        <div className="relative">
+          <PromptInputTextarea
+            placeholder={placeholder}
+            rows={2}
+            autoFocus
+            value={input}
+            className="min-h-16 pt-2 overflow-hidden text-sm!"
+            onChange={handleInput}
+          />
+        </div>
+      </PromptInputBody>
 
-      <PromptInputTools>
-        <ModelSelector
-          selectedModelId={selectedModelId}
-          onSelect={handleSelect}
-        />
-      </PromptInputTools>
+      <PromptInputFooter>
+        <PromptInputTools>
+          <ModelSelector
+            selectedModelId={selectedModelId}
+            onSelect={handleSelect}
+          />
+        </PromptInputTools>
+      </PromptInputFooter>
     </PromptInput>
   );
 };
