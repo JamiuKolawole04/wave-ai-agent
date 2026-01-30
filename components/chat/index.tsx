@@ -10,6 +10,7 @@ import { generateUUID } from "@/lib/utils";
 import { DEFAULT_MODEL_ID } from "@/lib/ai/models";
 import { ToolNameEnum } from "@/lib/ai/tools/constant";
 import { ChatInput } from "./chat-input";
+import { ChatMessages } from "./chat-messages";
 
 type Props = {
   chatId: string;
@@ -72,7 +73,7 @@ export const ChatInterface = ({
     return (
       <div className="w-full relative">
         {/* {hasReachedLimit && <GenerationLimitAlert />} */}
-        {/* <ChatInput
+        <ChatInput
           chatId={chatId}
           input={input}
           setInput={setInput}
@@ -80,24 +81,24 @@ export const ChatInterface = ({
           disabled={inputDisabled}
           messages={messages}
           status={status}
-          hasReachedLimit={hasReachedLimit}
+          // hasReachedLimit={hasReachedLimit}
           stop={stop}
           initialModelId={DEFAULT_MODEL_ID}
           sendMessage={sendMessage}
-        /> */}
+        />
       </div>
     );
   }
 
   return (
     <div className="flex flex-col h-screen min-w-0 overflow-x-hidden bg-background">
-      {/* <ChatMessages
+      <ChatMessages
         chatId={chatId}
         messages={messages}
         status={status}
         error={error}
         isLoading={initialLoading}
-      /> */}
+      />
 
       <div className="sticky bottom-1 inset-y-1 flex gap-2 px-4 pb-1 mt-2 w-full bg-background z-1">
         <div className="w-full relative mx-auto md:max-w-3xl">

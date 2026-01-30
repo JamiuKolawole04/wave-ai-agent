@@ -94,6 +94,7 @@ export const ChatInput = ({
       return;
     }
     if (disabled) return;
+
     if (!input.trim()) {
       toast.error("Please type in a message");
       return;
