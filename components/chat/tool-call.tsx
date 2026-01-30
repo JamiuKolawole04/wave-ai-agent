@@ -1,4 +1,7 @@
-import React from "react";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { ToolUIPart } from "ai";
+
+const formatToolName = (type: string) => type.replace("tool-", "");
 
 interface ToolCallProps {
   toolCallId: string;
@@ -11,5 +14,7 @@ interface ToolCallProps {
 }
 
 export const ToolCall = () => {
+  const toolName = formatToolName(type);
+
   return <div>ToolCall</div>;
 };

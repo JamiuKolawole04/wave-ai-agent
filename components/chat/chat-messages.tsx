@@ -51,7 +51,7 @@ export const ChatMessages = ({
 
           {status === "submitted" &&
             messages.length > 0 &&
-            messages[messages.length - 1]?.role === "user" && (
+            messages.at(-1)?.role === "user" && (
               <span>
                 <RiCircleFill className="w-4 h-4 animate-bounce rounded-full dark:text-white" />
               </span>
@@ -59,7 +59,7 @@ export const ChatMessages = ({
 
           {status === "streaming" &&
             messages.length > 0 &&
-            messages[messages.length - 1]?.role === "assistant" && (
+            messages.at(-1)?.role === "assistant" && (
               <span>
                 <RiCircleFill className="w-4 h-4 animate-bounce rounded-full dark:text-white" />
               </span>
