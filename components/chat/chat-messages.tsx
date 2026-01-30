@@ -7,6 +7,7 @@ import { Skeleton } from "../ui/skeleton";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 import { AlertCircleIcon } from "lucide-react";
 import { useStickToBottom } from "use-stick-to-bottom";
+import { PreviewMessage } from "./message";
 
 interface Props {
   chatId?: string;
