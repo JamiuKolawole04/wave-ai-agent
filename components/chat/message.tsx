@@ -13,6 +13,7 @@ import {
   ReasoningTrigger,
 } from "../ai-elements/reasoning";
 import { ToolTypeEnum } from "@/lib/ai/tools/constant";
+import { ToolCall } from "./tool-call";
 
 interface Props {
   message: UIMessage;
