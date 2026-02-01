@@ -1,9 +1,73 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { ToolUIPart } from "ai";
+import { ChevronDownIcon, LoaderIcon, LucideIcon } from "lucide-react";
+import { memo, useEffect, useState } from "react";
+
 import { getToolStatus } from "./tool-status";
 import { ToolTypeEnum } from "@/lib/ai/tools/constant";
+import { NoteCardPreview, NoteItemPreview } from "./tool-note-preview";
+import { SearchExtractPreview } from "./tool-search-extract-preview";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "../ui/collapsible";
 
 const formatToolName = (type: string) => type.replace("tool-", "");
+
+const ToolLoadingIndicator = memo(
+  ({ loadingText }: { loadingText: string }) => {
+    const [time, setTime] = useState(0);
+    useEffect(() => {
+      const interval = setInterval(() => setTime((t) => t + 1), 1000);
+      return () => clearInterval(interval);
+    }, []);
+
+    return (
+      <div className="w-full p-4 rounded-md bg-background/50 shadow-sm relative">
+        <div className="absolute top-2 right-2 text-xs text-primary">
+          {time}s
+        </div>
+        <div className="flex items-center gap-2 mb-2">
+          <LoaderIcon className="h-4 2-4 animate-spin" />
+          <span className="font-light text-sm">{loadingText}</span>
+        </div>
+        <div className="w-full h-1 bg-background/30 rounded-full overflow-hidden">
+          <div className="h-full bg-primary rounded-full animate-progressBar"></div>
+        </div>
+      </div>
+    );
+  },
+);
+
+ToolLoadingIndicator.displayName = "ToolLoadingIndicator";
+
+const ToolHeader = memo(
+  ({
+    text,
+    icon: Icon,
+    collapsible,
+  }: {
+    text: string;
+    icon: LucideIcon;
+    collapsible?: boolean;
+  }) => {
+    const Wrapper = collapsible ? CollapsibleTrigger : "button";
+    return (
+      <Wrapper className="flex items-center justify-between w-full rounded-md hover:bg-muted/50 py-2 px-2 text-muted-foreground transition-colors border-0">
+        <div className="flex items-center gap-2">
+          <Icon className="size-4 text-muted-foreground" />
+          <span>{text}</span>
+        </div>
+        {collapsible && (
+          <ChevronDownIcon className="size-4 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" />
+        )}
+      </Wrapper>
+    );
+  },
+);
+
+ToolHeader.displayName = "ToolHeader";
 
 const toolRenders: Record<
   ToolUIPart["type"],
@@ -105,5 +169,10 @@ export const ToolCall = ({
     );
   }
 
-  return <div>ToolCall</div>;
+  return (
+    <Collapsible defaultOpen={true}>
+      <ToolHeader text={text} icon={icon} collapsible />
+      <CollapsibleContent>{renderOutput()}</CollapsibleContent>
+    </Collapsible>
+  );
 };
