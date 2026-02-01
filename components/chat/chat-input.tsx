@@ -26,6 +26,7 @@ import { useLocalChat } from "@/hooks/use-localchat";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { AVAILABLE_TOOLS, AvailableToolType } from "@/lib/ai/tools/constant";
 import { Button } from "../ui/button";
+import useViewState from "@/hooks/use-view-state";
 
 type Props = {
   chatId: string;
@@ -55,6 +56,8 @@ export const ChatInput = ({
   stop,
 }: Readonly<Props>): JSX.Element => {
   const { localModelId, setLocalModelId } = useLocalChat();
+  const { setIsChatView } = useViewState();
+
   const [toolsOpen, setToolsOpen] = useState<boolean>(false);
   const [selectedTool, setSelectedTool] = useState<AvailableToolType | null>(
     null,
@@ -105,7 +108,7 @@ export const ChatInput = ({
     }
 
     globalThis.history.replaceState({}, "", `/chat/${chatId}`);
-    // setIsChatView(true);
+    setIsChatView(true);
 
     if (status === "streaming") {
       toast.error(
