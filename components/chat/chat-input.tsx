@@ -36,7 +36,6 @@ type Props = {
   setInput: Dispatch<SetStateAction<string>>;
   status: ChatStatus;
   messages: Array<UIMessage>;
-  setMessages?: UseChatHelpers<UIMessage>["setMessage"];
   sendMessage: UseChatHelpers<UIMessage>["sendMessage"];
   initialModelId: string;
   disabled?: boolean;
