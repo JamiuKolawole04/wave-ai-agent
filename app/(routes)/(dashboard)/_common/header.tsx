@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-// import { useLocalChat } from "@/hooks/use-localchat";
+import { useLocalChat } from "@/hooks/use-localchat";
 
 type Props = {
   title?: string;
@@ -16,7 +16,7 @@ type Props = {
 export const Header = ({ title, showActions = false }: Readonly<Props>) => {
   const router = useRouter();
   const { open, isMobile } = useSidebar();
-  //   const { onToggleHistory } = useLocalChat();
+  const { onToggleHistory } = useLocalChat();
 
   const onClick = () => {
     router.push("/chat");
@@ -61,7 +61,7 @@ export const Header = ({ title, showActions = false }: Readonly<Props>) => {
               variant="ghost"
               size="sm"
               className="cursor-pointer bg-muted/10!"
-              //   onClick={onToggleHistory}
+              onClick={onToggleHistory}
             >
               <RiHistoryLine className="w-8 h-8" />
               Chat history
