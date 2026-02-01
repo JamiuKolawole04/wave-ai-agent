@@ -27,14 +27,14 @@ export const PreviewMessage = memo(
       <Message
         from={message.role}
         key={message.id}
-        className={cn("", message.role !== "user" && "!max-w-full")}
+        className={cn("", message.role !== "user" && "max-w-full!")}
       >
         <MessageContent
           className={cn(
             "text-[15.5px] dark:text-white",
             message.role === "user"
-              ? "!bg-muted !p-2.5 text-[14.5px] !text-foreground"
-              : "!w-full !max-w-full !px-1 !pb-0 !bg-transparent !m-0 !min-h-0",
+              ? "bg-muted! p-2.5! text-[14.5px] text-foreground!"
+              : "w-full! max-w-full! px-1! pb-0! bg-transparent! m-0! min-h-0!",
           )}
         >
           {message.parts.map((part, i) => {
