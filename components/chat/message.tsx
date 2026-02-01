@@ -14,6 +14,7 @@ import {
 } from "../ai-elements/reasoning";
 import { ToolTypeEnum } from "@/lib/ai/tools/constant";
 import { ToolCall } from "./tool-call";
+import { MessageAction } from "./message-action";
 
 interface Props {
   message: UIMessage;
@@ -72,22 +73,7 @@ export const PreviewMessage = memo(
                   />
                 );
               }
-              case ToolTypeEnum.SearchNote: {
-                const { toolCallId, state, output, input, errorText } = part;
-
-                return (
-                  <ToolCall
-                    key={toolCallId}
-                    toolCallId={toolCallId}
-                    type={part.type}
-                    input={input}
-                    isLoading={isLoading}
-                    state={state}
-                    output={output}
-                    errorText={errorText}
-                  />
-                );
-              }
+              case ToolTypeEnum.SearchNote:
               case ToolTypeEnum.WebSearch: {
                 const { toolCallId, state, output, input, errorText } = part;
 

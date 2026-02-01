@@ -35,7 +35,7 @@ export const SearchExtractPreview: FC<Props> = memo(
           <ul className="list-disc pl-0 pb-4 pt-2 space-y-1 mx-h-48 overflow-y-auto">
             {Array.isArray(results) &&
               results?.map((item: any, i: number) => (
-                <li key={i}>
+                <li key={i + 1}>
                   <a
                     href={item?.url}
                     rel="noreferrer"
