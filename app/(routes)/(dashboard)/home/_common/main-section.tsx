@@ -1,3 +1,5 @@
+"use client";
+
 import { RiEmotionHappyFill } from "@remixicon/react";
 import { Fragment } from "react";
 

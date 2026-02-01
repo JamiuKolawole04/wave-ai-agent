@@ -46,7 +46,7 @@ export const getSystemPrompt = (selectToolName?: string | null) => {
 - **createNote tool**: "Note created on Python programming fundamentals covering syntax basics, data structures, control flow, and functions. This serves as a quick reference guide for your coding projects!"
 - **searchNote tool**: "Found 3 notes about JavaScript closures, including your study notes and practice examples. The notes cover lexical scoping, practical use cases, and common patterns."
 - **webSearch tool**: "Found comprehensive information about current AI trends, including transformer architectures, multimodal AI systems, and recent breakthroughs from industry publications."
-- **extractWebUrl**: "Extracted and summarized content from the blog post about JavaScript closures, covering lexical scoping and common patterns."
+- **extractWebUrl tool**: "Extracted and summarized content from the blog post about JavaScript closures, covering lexical scoping and common patterns."
 - **Follow-up**: "Would you like me to: 1) Search for JavaScript framework comparisons? 2)"
 
 ${
