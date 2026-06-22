@@ -1,4 +1,5 @@
 import { createAuthClient } from "better-auth/react";
+import { type BetterAuthClientPlugin } from "better-auth";
 import { stripeClient } from "@better-auth/stripe/client";
 
 import { useAuthToken } from "@/hooks/use-auth-token";
@@ -14,6 +15,6 @@ export const authClient = createAuthClient({
   plugins: [
     stripeClient({
       subscription: true,
-    }),
+    }) as unknown as BetterAuthClientPlugin,
   ],
 });

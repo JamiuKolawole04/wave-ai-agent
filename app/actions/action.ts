@@ -1,6 +1,8 @@
 import { generateText, UIMessage } from "ai";
 
 import { myProvider } from "@/lib/ai/providers";
+import { PLAN_ENUM } from "@/lib/constants";
+import prisma from "@/lib/prisma";
 
 export async function generateTitleForUserMessage({
   message,
@@ -21,5 +23,41 @@ export async function generateTitleForUserMessage({
   } catch (error) {
     console.log("Tile ai error", error);
     return "Untitled";
+  }
+}
+
+export async function createDefaultSubscription(
+  userId: string,
+  stripeCustomerId: string,
+) {
+  try {
+    const existingSubscription = await prisma.subscription.findFirst({
+      where: {
+        referenceId: userId,
+      },
+    });
+    if (existingSubscription) {
+      return {
+        success: true,
+        subscription: existingSubscription,
+      };
+    }
+
+    const subscription = await prisma.subscription.create({
+      data: {
+        referenceId: userId,
+        plan: PLAN_ENUM.FREE,
+        stripeCustomerId: stripeCustomerId,
+        status: "active",
+      },
+    });
+
+    return { success: true, subscription };
+  } catch (error) {
+    console.log(error);
+    return {
+      success: false,
+      error: "Failed to create subscription",
+    };
   }
 }

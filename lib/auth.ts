@@ -1,4 +1,4 @@
-import { betterAuth } from "better-auth";
+import { betterAuth, type BetterAuthPlugin } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { openAPI, bearer } from "better-auth/plugins";
 import { stripe } from "@better-auth/stripe";
@@ -6,6 +6,7 @@ import { stripe } from "@better-auth/stripe";
 import { stripeClient } from "./stripe";
 
 import prisma from "./prisma";
+import { PLANS } from "./constants";
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
@@ -23,6 +24,10 @@ export const auth = betterAuth({
       stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET!,
       createCustomerOnSignUp: true,
       onCustomerCreate: () => {},
-    }),
+      subscription: {
+        enabled: true,
+        plans: PLANS,
+      },
+    }) as unknown as BetterAuthPlugin,
   ],
 });
