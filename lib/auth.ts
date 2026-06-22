@@ -1,6 +1,9 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { openAPI, bearer } from "better-auth/plugins";
+import { stripe } from "@better-auth/stripe";
+
+import { stripeClient } from "./stripe";
 
 import prisma from "./prisma";
 
@@ -12,5 +15,14 @@ export const auth = betterAuth({
     enabled: true,
     minPasswordLength: 4,
   },
-  plugins: [openAPI(), bearer()],
+  plugins: [
+    openAPI(),
+    bearer(),
+    stripe({
+      stripeClient,
+      stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET!,
+      createCustomerOnSignUp: true,
+      onCustomerCreate: () => {},
+    }),
+  ],
 });

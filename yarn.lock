@@ -349,6 +349,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@better-auth/stripe@npm:1.3.9":
+  version: 1.3.9
+  resolution: "@better-auth/stripe@npm:1.3.9"
+  dependencies:
+    zod: "npm:^4.1.5"
+  peerDependencies:
+    better-auth: 1.3.9
+    stripe: ^18
+  checksum: 10c0/7e957d89d42129e2d9ee08c20342aa8908f18f79047019e9e70e47e76b247d54776b5df4761c5e3ac077bd19dec76763b38b0cd1e6d99a1e0cfada5d1357c28a
+  languageName: node
+  linkType: hard
+
 "@better-auth/telemetry@npm:1.4.18":
   version: 1.4.18
   resolution: "@better-auth/telemetry@npm:1.4.18"
@@ -9096,6 +9108,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"qs@npm:^6.11.0":
+  version: 6.15.2
+  resolution: "qs@npm:6.15.2"
+  dependencies:
+    side-channel: "npm:^1.1.0"
+  checksum: 10c0/e6fd5f6f0aab06d480fe9ab15cebfc4ce4235303e2f91dc69a8f7f4df1e668a61c11d1cfbabacf4295cbbeb7b670ed23db45307480726259761f98e5695e93a7
+  languageName: node
+  linkType: hard
+
 "queue-microtask@npm:^1.2.2":
   version: 1.2.3
   resolution: "queue-microtask@npm:1.2.3"
@@ -10062,6 +10083,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"stripe@npm:18.5.0":
+  version: 18.5.0
+  resolution: "stripe@npm:18.5.0"
+  dependencies:
+    qs: "npm:^6.11.0"
+  peerDependencies:
+    "@types/node": ">=12.x.x"
+  peerDependenciesMeta:
+    "@types/node":
+      optional: true
+  checksum: 10c0/59dfab7310f10fe579766f6f2d3572818437e4adcc7291704ad4f362d74dc422128c0fdaae8ebfcdef6448c235da674cb4684d041a56199739afd81d2a33f999
+  languageName: node
+  linkType: hard
+
 "style-to-js@npm:^1.0.0":
   version: 1.1.21
   resolution: "style-to-js@npm:1.1.21"
@@ -10775,6 +10810,7 @@ __metadata:
     "@ai-sdk/gateway": "npm:^1.0.23"
     "@ai-sdk/google": "npm:^2.0.11"
     "@ai-sdk/react": "npm:^2.0.23"
+    "@better-auth/stripe": "npm:1.3.9"
     "@hono/zod-validator": "npm:^0.7.6"
     "@hookform/resolvers": "npm:^5.2.2"
     "@prisma/adapter-pg": "npm:^7.2.0"
@@ -10837,6 +10873,7 @@ __metadata:
     shiki: "npm:^3.21.0"
     sonner: "npm:^2.0.7"
     streamdown: "npm:^2.1.0"
+    stripe: "npm:18.5.0"
     tailwind-merge: "npm:^3.4.0"
     tailwindcss: "npm:^4"
     tokenlens: "npm:^1.3.1"
@@ -11005,6 +11042,13 @@ __metadata:
   version: 4.3.6
   resolution: "zod@npm:4.3.6"
   checksum: 10c0/860d25a81ab41d33aa25f8d0d07b091a04acb426e605f396227a796e9e800c44723ed96d0f53a512b57be3d1520f45bf69c0cb3b378a232a00787a2609625307
+  languageName: node
+  linkType: hard
+
+"zod@npm:^4.1.5":
+  version: 4.4.3
+  resolution: "zod@npm:4.4.3"
+  checksum: 10c0/7ea31b558e88f9faf44f31dd185e2e1cbf51fed3081787fb96cc2534749b50c0acfc6da7f0922a7353ed092dd358c7d50c28ea96c94d04af64191bd33152eca3
   languageName: node
   linkType: hard
 
