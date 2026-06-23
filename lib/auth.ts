@@ -7,6 +7,7 @@ import { stripeClient } from "./stripe";
 
 import prisma from "./prisma";
 import { PLANS } from "./constants";
+import { createDefaultSubscription } from "@/app/actions/action";
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
@@ -23,7 +24,11 @@ export const auth = betterAuth({
       stripeClient,
       stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET!,
       createCustomerOnSignUp: true,
-      onCustomerCreate: () => {},
+      onCustomerCreate: async ({ stripeCustomer, user: { id } }) => {
+        const userId = id;
+        const stripeCustomerId = stripeCustomer.id;
+        await createDefaultSubscription(userId, stripeCustomerId);
+      },
       subscription: {
         enabled: true,
         plans: PLANS,
