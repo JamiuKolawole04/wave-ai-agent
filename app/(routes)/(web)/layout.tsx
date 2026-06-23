@@ -12,8 +12,8 @@ export default async function WebLayout({
     headers: await headers(),
   });
 
-  if (session) {
-    return redirect("/home");
-  }
+  // if (session) {
+  //   return redirect("/home");
+  // }
   return <div>{children}</div>;
 }
