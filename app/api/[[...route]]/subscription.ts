@@ -37,7 +37,8 @@ export const subscriptionRoute = new Hono()
           });
         }
 
-        const data = await auth.api.upgradeSubscription({
+        const stripeApi = auth.api as any;
+        const data = await stripeApi.upgradeSubscription({
           body: {
             plan: body.plan,
             successUrl: `${body.callbackUrl}?success=true`,

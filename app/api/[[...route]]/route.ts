@@ -4,6 +4,7 @@ import { HTTPException } from "hono/http-exception";
 
 import { noteRoute } from "./note";
 import { chatRoute } from "./chat";
+import { subscriptionRoute } from "./subscription";
 
 export const runtime = "nodejs";
 
@@ -22,7 +23,8 @@ app.onError((err, c) => {
 const routes = app
   .basePath("/api")
   .route("/note", noteRoute)
-  .route("/chat", chatRoute);
+  .route("/chat", chatRoute)
+  .route("/subscription", subscriptionRoute);
 
 routes.get("/", (c) => {
   return c.json({

@@ -15,7 +15,10 @@ import { HTTPException } from "hono/http-exception";
 import { ChatModel, DEVELOPMENT_CHAT_MODEL } from "@/lib/ai/models";
 import { getAuthUser } from "@/lib/hono/hono-middleware";
 import prisma from "@/lib/prisma";
-import { generateTitleForUserMessage } from "@/app/actions/action";
+import {
+  checkGenerationLimit,
+  generateTitleForUserMessage,
+} from "@/app/actions/action";
 import { isProduction, myProvider } from "@/lib/ai/providers";
 import { getSystemPrompt } from "@/lib/ai/prompt";
 import { generateUUID } from "@/lib/utils";
@@ -41,13 +44,13 @@ export const chatRoute = new Hono()
       const { id, message, selectedModelId, selectedToolName } =
         c.req.valid("json");
 
-      // const { isAllowed } = await checkGenerationLimit(user.id);
+      const { isAllowed } = await checkGenerationLimit(user.id);
 
-      // if (!isAllowed) {
-      //   throw new HTTPException(403, {
-      //     message: "Generation limit reached",
-      //   });
-      // }
+      if (!isAllowed) {
+        throw new HTTPException(403, {
+          message: "Generation limit reached",
+        });
+      }
 
       let chat = await prisma.chat.findUnique({
         where: { id },
