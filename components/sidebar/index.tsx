@@ -36,7 +36,7 @@ const navMenu = [
   },
   {
     title: "Billing",
-    url: "/billing",
+    url: "/billings",
     icon: RiBankCard2Line,
   },
   {

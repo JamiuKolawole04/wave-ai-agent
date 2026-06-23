@@ -134,7 +134,7 @@ export const GenerationLimitAlert = (): JSX.Element => {
         <div className="wrap-break-word">
           You’ve run out of free AI responses.{" "}
           <Link
-            href="/billing"
+            href="/billings"
             className="text-primary font-semibold hover:underline"
           >
             Upgrade Wave AI
